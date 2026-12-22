@@ -2,27 +2,83 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Random Password Generator</title>
+    <meta name="description" content="Make a strong random password in your browser. Nothing is saved or sent.">
+    <meta name="theme-color" content="#17463b">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2317463b'/%3E%3Cpath d='M10 15v-4a6 6 0 0 1 12 0v4' fill='none' stroke='%23e2b63c' stroke-width='3'/%3E%3Crect x='7' y='14' width='18' height='12' fill='%23e2b63c'/%3E%3C/svg%3E">
+    <link rel="preload" href="fonts/atkinson-mono-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
-        <div>
-       <h2>Random Password Generator</h2>
-       <input type="text" name="" placeholder="Create Password" id="password" readonly>
-        <table>
-            <th>
-                <button id="btn1" class="btn" onclick="genpass()">Generate</button>
-                <button  id="btn2" class="btn"  onclick="copypass()">Copy</button>
-            </th>
-       
-    </div>
+    <main>
+        <header>
+            <h1>Random password generator</h1>
+            <p>Made in your browser. Nothing is saved or sent anywhere.</p>
+        </header>
 
+        <section class="lock" aria-label="Your password">
+            <div id="tumblers" class="tumblers" aria-hidden="true"></div>
+            <label class="sr-only" for="password">Password</label>
+            <input type="text" id="password" class="sr-only" readonly tabindex="-1">
+            <div class="actions">
+                <button id="copy" class="primary" type="button">Copy password</button>
+                <button id="generate" type="button">Generate another</button>
+                <p id="status" role="status"></p>
+            </div>
+        </section>
 
-        
+        <form id="settings">
+            <fieldset class="modes">
+                <legend class="sr-only">Kind of password</legend>
+                <label><input type="radio" name="mode" value="random" checked><span>Random</span></label>
+                <label><input type="radio" name="mode" value="words"><span>Words</span></label>
+                <label><input type="radio" name="mode" value="pin"><span>PIN</span></label>
+            </fieldset>
+
+            <div class="length">
+                <label for="length" id="lengthLabel">Length</label>
+                <output id="lengthValue" for="length">16</output>
+                <input type="range" id="length" min="8" max="40" value="16">
+                <p id="strength"></p>
+            </div>
+
+            <fieldset data-mode="random">
+                <legend>Use these characters</legend>
+                <label><input type="checkbox" name="lower" checked> <span>Small letters</span> <span class="sample">abc</span></label>
+                <label><input type="checkbox" name="upper" checked> <span>Capital letters</span> <span class="sample">ABC</span></label>
+                <label><input type="checkbox" name="digit" checked> <span>Numbers</span> <span class="sample digit">123</span></label>
+                <label><input type="checkbox" name="symbol" checked> <span>Symbols</span> <span class="sample symbol">!@#</span></label>
+                <label class="extra"><input type="checkbox" name="clear"> <span>Leave out look-alikes</span> <span class="sample">0O 1lI</span></label>
+            </fieldset>
+
+            <fieldset data-mode="words" hidden>
+                <legend>Shape the words</legend>
+                <label><input type="checkbox" name="capital" checked> <span>Start each word with a capital</span> <span class="sample">Tiger</span></label>
+                <label><input type="checkbox" name="number" checked> <span>Add a number</span> <span class="sample digit">7</span></label>
+                <label class="pick"><span>Between words</span>
+                    <select name="separator">
+                        <option value="-">Dash -</option>
+                        <option value=".">Dot .</option>
+                        <option value="_">Underscore _</option>
+                        <option value="">Nothing</option>
+                    </select>
+                </label>
+            </fieldset>
+
+            <p data-mode="pin" class="note" hidden>For phones, cards and locks that only take numbers. Do not use a PIN as a website password.</p>
+        </form>
+
+        <section id="recent" hidden>
+            <h2>Recent passwords</h2>
+            <p>Kept only until you close or reload this page.</p>
+            <ul id="recentList"></ul>
+        </section>
+
+        <footer>
+            <a href="https://github.com/praful-hobbies/RandomPasswordGenerator">Source code on GitHub</a>
+        </footer>
+    </main>
     <script src="js/javascript.js"></script>
-    
 </body>
 </html>

@@ -1,58 +1,132 @@
-*{
-    margin: 20;
-    padding: 20;
-   
-    
+@font-face { font-family: "Atkinson Mono"; src: url("../fonts/atkinson-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("../fonts/atkinson-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("../fonts/atkinson-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+    --enamel: #17463b;      /* the safe door */
+    --enamel-deep: #0c2f27;
+    --drum: #f7f8f4;        /* tumbler faces */
+    --ink: #10241e;
+    --brass: #e2b63c;
+    --mist: #c3d8cf;
+    --digit: #0b5fa5;
+    --symbol: #b02a1c;
 }
-#box{
-    border: 10px #000000;
-}
-body{
-    background-color: aquamarine;
-    justify-content: center;
-    align-items: center;
-    display: flex;
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
     min-height: 100vh;
-}
-input::placeholder{
-    font-size: 20px;
-    background-color: rgb(160, 212, 29);
-    padding-top: 30px;
-    padding: 30px;
-
-}
-input{
-    width: 98%;
-    height: 30px;
+    background: var(--enamel);
+    color: #fff;
+    font: 400 1.125rem/1.5 "Atkinson", Verdana, sans-serif;
 }
 
-   h2{
-    margin-bottom: 40px;
-    text-align: center;
-    font-size: 26px;
-    color: #390c73;
-    font-family: sans-serif;
-  }
-  .btn{
-      
-      font-size: x-large;
-      margin-left: 50px;
-      margin: 30px;
-  }
-  #btn1{
-    margin-right: 50px;
-  }
-  #btn2{
-   margin-right: 1px
-   
+main {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
 }
-div{
-    margin: 100px;
-    border: solid black 3px;
-    background-color: rgb(96, 207, 126);
-    
+
+h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -0.01em; }
+header p { margin-top: 0.5rem; color: var(--mist); }
+
+/* The lock: one drum per character */
+.lock { margin: clamp(1.75rem, 4vw, 3rem) 0; }
+
+.tumblers {
+    --cell: clamp(2.35rem, 5.4vw, 3.3rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--cell));
+    gap: 3px;
+    padding: 0.6rem;
+    background: var(--enamel-deep);
+    border-radius: 6px;
+    align-content: start;
+    min-height: calc(var(--cell) * 1.5 + 1.2rem);
 }
-.btn:hover{
-    border: solid rgb(8, 88, 169) 4px;
-    background-color: aqua;
+
+.drum {
+    height: calc(var(--cell) * 1.5);
+    overflow: hidden;
+    border-radius: 2px;
+    background: linear-gradient(#a9b5ae, var(--drum) 26% 74%, #a9b5ae);
+    color: var(--ink);
+    font: 600 calc(var(--cell) * 0.72)/1 "Atkinson Mono", Consolas, monospace;
+}
+.drum .strip { display: block; will-change: transform; }
+.drum .strip i { display: grid; place-items: center; height: calc(var(--cell) * 1.5); font-style: normal; }
+.digit { color: var(--digit); }
+.symbol { color: var(--symbol); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+
+button {
+    padding: 0.8rem 1.4rem;
+    border: 2px solid var(--mist);
+    border-radius: 6px;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+button:hover { background: var(--enamel-deep); }
+button.primary { background: var(--brass); border-color: var(--brass); color: var(--ink); }
+button.primary:hover { background: #f0c95a; border-color: #f0c95a; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+#status { min-height: 1.5em; }
+
+/* Settings */
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-top: 2rem; border-top: 1px solid #47705f; }
+
+.length { display: grid; grid-template-columns: 1fr auto; align-items: baseline; align-content: start; }
+.length label, legend { font-weight: 700; }
+output { font: 600 2rem/1 "Atkinson Mono", Consolas, monospace; }
+input[type="range"] { grid-column: 1 / -1; width: 100%; height: 2.75rem; accent-color: var(--brass); cursor: pointer; }
+#strength { grid-column: 1 / -1; color: var(--mist); max-width: 34ch; }
+#strength strong { color: #fff; }
+
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 0.5rem; }
+fieldset label { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; }
+fieldset .extra { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid #47705f; }
+input[type="checkbox"] { width: 1.3rem; height: 1.3rem; accent-color: var(--brass); }
+.sample { font: 600 1rem/1 "Atkinson Mono", Consolas, monospace; padding: 0.3rem 0.5rem; background: var(--drum); border-radius: 2px; }
+.sample:not(.digit):not(.symbol) { color: var(--ink); }
+
+.modes { grid-column: 1 / -1; display: flex; gap: 3px; padding: 4px; width: fit-content; background: var(--enamel-deep); border-radius: 6px; }
+.modes label { display: block; min-height: 0; position: relative; }
+.modes input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.modes span { display: block; padding: 0.55rem 1.3rem; border-radius: 4px; font-weight: 700; }
+.modes input:checked + span { background: var(--drum); color: var(--ink); }
+.modes input:focus-visible + span { outline: 3px solid var(--brass); outline-offset: 2px; }
+fieldset .pick { grid-template-columns: 1fr auto; }
+select { font: inherit; min-height: 2.75rem; padding: 0.3rem 0.6rem; border: 0; border-radius: 4px; background: var(--drum); color: var(--ink); }
+.note { max-width: 38ch; color: var(--mist); }
+[hidden] { display: none !important; }
+
+.tumblers.words { display: flex; flex-wrap: wrap; row-gap: 0.6rem; }
+.word { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.word .drum { width: var(--cell); }
+
+#recent { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #47705f; }
+h2 { font-size: 1.35rem; }
+#recent p { color: var(--mist); }
+#recentList { list-style: none; padding: 0; margin-top: 0.75rem; }
+#recentList li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; }
+#recentList code { font: 600 1.05rem/1.4 "Atkinson Mono", Consolas, monospace; overflow-wrap: anywhere; }
+#recentList button { padding: 0.4rem 1rem; }
+
+footer { margin-top: 3rem; }
+a { color: var(--mist); text-underline-offset: 0.2em; }
+a:hover { color: #fff; }
+
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+.primary:focus-visible { outline-color: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0; }
+
+@media (max-width: 44rem) {
+    form { grid-template-columns: 1fr; }
+    .actions button { flex: 1 1 100%; }
 }
