@@ -133,7 +133,7 @@ function loadWords() {
     if (typeof WORDS !== "undefined") return Promise.resolve();
     return new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = "js/words.js";
+        script.src = "js/words.js?v=3";
         script.onload = resolve;
         script.onerror = () => { script.remove(); reject(new Error("words.js did not load")); };
         document.head.append(script);
@@ -143,7 +143,7 @@ function loadWords() {
 function remember(password) {
     if (!password || recent[0] === password) return;
     recent.unshift(password);
-    recent.length = Math.min(recent.length, 5);
+    recent.length = Math.min(recent.length, 4);
     $("recent").hidden = false;
     $("recentList").replaceChildren(...recent.map((old) => {
         const item = document.createElement("li");

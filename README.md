@@ -2,6 +2,8 @@
 
 **Live site: https://praful-hobbies.github.io/RandomPasswordGenerator/**
 
+[![Password generator showing a password on lock tumblers](docs/screenshot.png)](https://praful-hobbies.github.io/RandomPasswordGenerator/)
+
 Makes strong random passwords in the browser. Nothing is saved or sent anywhere.
 
 - **Random:** 8 to 40 characters. Choose small letters, capitals, numbers and symbols, and leave out look-alikes such as `0` and `O`. Every kind you choose appears at least once.

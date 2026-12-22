@@ -78,7 +78,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 #status { min-height: 1.5em; }
 
 /* Settings */
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-top: 2rem; border-top: 1px solid #47705f; }
+.panel { padding-top: 2rem; border-top: 1px solid #47705f; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); }
 
 .length { display: grid; grid-template-columns: 1fr auto; align-items: baseline; align-content: start; }
 .length label, legend { font-weight: 700; }
@@ -129,4 +130,27 @@ a:hover { color: #fff; }
 @media (max-width: 44rem) {
     form { grid-template-columns: 1fr; }
     .actions button { flex: 1 1 100%; }
+}
+
+/* Laptop and desktop: everything fits on one screen */
+@media (min-width: 60rem) {
+    body { font-size: 1.05rem; line-height: 1.4; }
+    main { max-width: 76rem; padding-block: 1.25rem; }
+    h1 { font-size: 1.8rem; }
+    header p { margin-top: 0.1rem; }
+    .lock { margin: 1rem 0; }
+    .tumblers { --cell: 3.1rem; }
+    .tumblers.words { --cell: 2.1rem; row-gap: 0.4rem; }
+    .actions { margin-top: 0.8rem; }
+    button { padding: 0.55rem 1.2rem; }
+    .panel { display: grid; grid-template-columns: 2.3fr 1fr; gap: 3.5rem; padding-top: 1rem; }
+    form { gap: 1rem 3.5rem; align-content: start; }
+    fieldset label { min-height: 2.2rem; }
+    .modes span { padding-block: 0.4rem; }
+    #recent { margin: 0; padding: 0; border: 0; min-width: 0; }
+    #recentList { margin-top: 0.3rem; }
+    #recentList li { padding: 0.2rem 0; }
+    #recentList code { font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #recentList button { padding: 0.25rem 0.8rem; }
+    footer { margin-top: 1rem; }
 }
